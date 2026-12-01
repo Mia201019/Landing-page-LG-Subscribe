@@ -62,8 +62,6 @@
   a.plink{display:block; color:inherit; text-decoration:none; cursor:pointer;}
   a.plink.pname:hover .pcard-model{color:var(--lg-red);}
   .coming{font-size:13px;font-weight:700;color:var(--lg-red);background:#fff;border-radius:999px;padding:6px 14px;text-align:center}
-  .soldout{display:inline-block;margin:0 0 8px;font-size:12.5px;font-weight:700;color:#fff;background:var(--lg-ink);border-radius:999px;padding:5px 12px}
-  .is-sold .pimg img,.is-sold .d-img img{filter:grayscale(1);opacity:.55}
   .pimg.empty{background:var(--lg-mist); border-color:var(--lg-mist);}
   .discount-badge{flex:none; background:var(--lg-red); color:#fff; font-size:12.5px; font-weight:700; padding:5px 11px; border-radius:999px; white-space:nowrap;}
   .price-row{display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap;}
@@ -125,7 +123,7 @@
   <div class="container">
     <h1 data-i18n="title">LG Subscribe — Program Details</h1>
     <p data-i18n="subtitle">Current pricing, discounts and gifts for every eligible LG product.</p>
-    <span class="period-pill" data-i18n="period">Monthly pricing valid 06/10 – 30/11/2026 · Total paid pricing valid 08/10 – 30/11/2026</span>
+    <span class="period-pill" data-i18n="period">Monthly pricing valid 06/10 – 31/12/2026 · Total paid pricing valid 08/10 – 31/12/2026</span>
   </div>
 </header>
 
@@ -169,7 +167,7 @@ const I18N = {
   en: {
     back:'← Back to home', title:'LG Subscribe — Program Details',
     subtitle:'Current pricing, discounts and gifts for every eligible LG product.',
-    period:'Monthly pricing valid 06/10 – 30/11/2026 · Total paid pricing valid 08/10 – 30/11/2026',
+    period:'Monthly pricing valid 06/10 – 31/12/2026 · Total paid pricing valid 08/10 – 31/12/2026',
     tab_all:'All products', results:(n)=> n===1 ? '1 product' : n+' products',
     list_price:'List price', sub_price:'LG Subscribe price', save:'Save', mo:'/mo',
     m12:'12 months', m24:'24 months', m36:'36 months',
@@ -180,7 +178,7 @@ const I18N = {
   vi: {
     back:'← Về trang chủ', title:'LG Subscribe — Chi tiết chương trình',
     subtitle:'Giá, ưu đãi và quà tặng hiện hành cho từng sản phẩm LG đủ điều kiện.',
-    period:'Giá theo tháng áp dụng 06/10 – 30/11/2026 · Giá trả góp tổng áp dụng 08/10 – 30/11/2026',
+    period:'Giá theo tháng áp dụng 06/10 – 31/12/2026 · Giá trả góp tổng áp dụng 08/10 – 31/12/2026',
     tab_all:'Tất cả sản phẩm', results:(n)=> n+' sản phẩm',
     list_price:'Giá niêm yết', sub_price:'Giá LG Subscribe', save:'Tiết kiệm', mo:'/tháng',
     m12:'12 tháng', m24:'24 tháng', m36:'36 tháng',
@@ -191,7 +189,7 @@ const I18N = {
   ko: {
     back:'← 홈으로', title:'LG Subscribe — 프로그램 상세',
     subtitle:'모든 대상 LG 제품의 현재 가격, 할인 및 증정품 정보입니다.',
-    period:'월 요금은 2026년 10월 6일 – 11월 30일까지 유효 · 일시불 가격은 2026년 10월 8일 – 11월 30일까지 유효',
+    period:'월 요금은 2026년 10월 6일 – 12월 31일까지 유효 · 일시불 가격은 2026년 10월 8일 – 12월 31일까지 유효',
     tab_all:'전체 제품', results:(n)=> n+'개 제품',
     list_price:'정가', sub_price:'LG Subscribe 가격', save:'절약', mo:'/월',
     m12:'12개월', m24:'24개월', m36:'36개월',
@@ -273,7 +271,7 @@ function fmt(n){ return '₫' + n.toLocaleString('vi-VN'); }
 const GURL={
  'S30A':{n:{en:'LG Soundbar S30A',vi:'Loa thanh LG S30A',ko:'LG 사운드바 S30A'},u:'https://www.lg.com/vn/dan-am-thanh/loa-thanh/s30a'}
 };
-const UNTIL={en:'Promotion valid until the end of 30/11/2026',vi:'Chương trình khuyến mãi kéo dài đến hết 30/11/2026',ko:'프로모션은 2026년 11월 30일까지 진행됩니다'};
+const UNTIL={en:'Promotion valid until the end of 31/12/2026',vi:'Chương trình khuyến mãi kéo dài đến hết 31/12/2026',ko:'프로모션은 2026년 12월 31일까지 진행됩니다'};
 const UB_URL='https://urbox.com.vn/thu-vien/blog/cach-su-dung-voucher-urbox';
 const UB={
  en:{n:'Urbox Voucher',h:'How to use your Urbox voucher',steps:['Tap the e-voucher link in the SMS or email, then choose to receive the gift.','Choose to receive an OTP via SMS or Zalo and enter it.','Check your UP points on the home page.','Use the points to redeem a brand voucher.','Enter the voucher code in the partner app, or show it to the cashier to scan at the counter.'],note:'If you have the UrBox Trading app installed, points are added to your wallet automatically.',full:'View full guide on Urbox ↗',close:'Close'},
@@ -301,10 +299,6 @@ function openUrbox(){
 }
 const COMING2027=['WT2525NHEGA','WT2020SHENA','WT1412SHKA'];
 const COMING_TXT={en:'Arriving in 2027',vi:'Hàng về năm 2027',ko:'2027년 입고 예정'};
-const SOLDOUT=['MD16GQSE0','MD19GQGE0'];
-const SOLD_TXT={en:'Out of stock',vi:'Hết hàng',ko:'품절'};
-const isSold=model=>SOLDOUT.includes(model.split('.')[0]);
-function soldHtml(model){return isSold(model)?`<div class="soldout">${SOLD_TXT[lang]}</div>`:'';}
 function comingHtml(model){return (!IMG_MAP[model]&&COMING2027.includes(model.split('.')[0]))?`<span class="coming">📦 ${COMING_TXT[lang]}</span>`:'';}
 /*ENDGIFTJS*/
 
@@ -394,11 +388,10 @@ function renderGrid(){
     const href = 'product-detail.html?model=' + encodeURIComponent(p.model);
     const catLabel = (t.cats[p.cat] || p.cat) + (p.sub ? ' · ' + t.subs[p.sub] : '');
     return `
-      <div class="pcard${isSold(p.model)?' is-sold':''}">
+      <div class="pcard">
         <a class="plink" href="${href}" aria-label="${p.model}">${IMG_MAP[p.model] ? `<div class="pimg"><img src="${IMG_MAP[p.model]}" alt="${p.model}" loading="lazy"></div>` : `<div class="pimg empty">${comingHtml(p.model)}</div>`}</a>
         <div class="pcard-top">
           <div>
-            ${soldHtml(p.model)}
             <div class="pcard-cat">${catLabel}</div>
             <a class="plink pname" href="${href}"><div class="pcard-model">${p.model}</div></a>
           </div>

@@ -62,8 +62,6 @@
   a.plink{display:block; color:inherit; text-decoration:none; cursor:pointer;}
   a.plink.pname:hover .pcard-model{color:var(--lg-red);}
   .coming{font-size:13px;font-weight:700;color:var(--lg-red);background:#fff;border-radius:999px;padding:6px 14px;text-align:center}
-  .soldout{display:inline-block;margin:0 0 8px;font-size:12.5px;font-weight:700;color:#fff;background:var(--lg-ink);border-radius:999px;padding:5px 12px}
-  .is-sold .pimg img,.is-sold .d-img img{filter:grayscale(1);opacity:.55}
   .pimg.empty{background:var(--lg-mist); border-color:var(--lg-mist);}
   .discount-badge{flex:none; background:var(--lg-red); color:#fff; font-size:12.5px; font-weight:700; padding:5px 11px; border-radius:999px; white-space:nowrap;}
   .price-row{display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap;}
@@ -166,7 +164,7 @@ const tx=v=>typeof v==='string'?v:v[lang];
 const GURL={
  'S30A':{n:{en:'LG Soundbar S30A',vi:'Loa thanh LG S30A',ko:'LG 사운드바 S30A'},u:'https://www.lg.com/vn/dan-am-thanh/loa-thanh/s30a'}
 };
-const UNTIL={en:'Promotion valid until the end of 30/11/2026',vi:'Chương trình khuyến mãi kéo dài đến hết 30/11/2026',ko:'프로모션은 2026년 11월 30일까지 진행됩니다'};
+const UNTIL={en:'Promotion valid until the end of 31/12/2026',vi:'Chương trình khuyến mãi kéo dài đến hết 31/12/2026',ko:'프로모션은 2026년 12월 31일까지 진행됩니다'};
 const UB_URL='https://urbox.com.vn/thu-vien/blog/cach-su-dung-voucher-urbox';
 const UB={
  en:{n:'Urbox Voucher',h:'How to use your Urbox voucher',steps:['Tap the e-voucher link in the SMS or email, then choose to receive the gift.','Choose to receive an OTP via SMS or Zalo and enter it.','Check your UP points on the home page.','Use the points to redeem a brand voucher.','Enter the voucher code in the partner app, or show it to the cashier to scan at the counter.'],note:'If you have the UrBox Trading app installed, points are added to your wallet automatically.',full:'View full guide on Urbox ↗',close:'Close'},
@@ -194,10 +192,6 @@ function openUrbox(){
 }
 const COMING2027=['WT2525NHEGA','WT2020SHENA','WT1412SHKA'];
 const COMING_TXT={en:'Arriving in 2027',vi:'Hàng về năm 2027',ko:'2027년 입고 예정'};
-const SOLDOUT=['MD16GQSE0','MD19GQGE0'];
-const SOLD_TXT={en:'Out of stock',vi:'Hết hàng',ko:'품절'};
-const isSold=model=>SOLDOUT.includes(model.split('.')[0]);
-function soldHtml(model){return isSold(model)?`<div class="soldout">${SOLD_TXT[lang]}</div>`:'';}
 function comingHtml(model){return (!IMG_MAP[model]&&COMING2027.includes(model.split('.')[0]))?`<span class="coming">📦 ${COMING_TXT[lang]}</span>`:'';}
 /*ENDGIFTJS*/
 function seriesOf(m){
@@ -243,10 +237,9 @@ function render(){
   const cat=u.cats[P.cat]||P.cat;
   app.innerHTML=`
   <div class="crumbs"><a href="index.html">${u.home}</a>›<a href="${back}">${cat}</a>›<span>${esc(P.model)}</span></div>
-  <div class="d-grid${isSold(P.model)?' is-sold':''}">
+  <div class="d-grid">
     ${IMG_MAP[P.model]?`<div class="d-img"><img src="${IMG_MAP[P.model]}" alt="${esc(P.model)}"></div>`:`<div class="d-img empty">${comingHtml(P.model)}</div>`}
     <div>
-      ${soldHtml(P.model)}
       <div class="d-cat">${cat}</div>
       <h1 class="d-name">${esc(P.model)}</h1>
       <div class="d-box">
