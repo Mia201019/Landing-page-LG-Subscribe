@@ -1,0 +1,4 @@
+# Internal spreadsheets (inventory, price lists) stay off the public site
+*.xlsx
+*.xls
+~$*
